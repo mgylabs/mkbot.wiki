@@ -86,7 +86,7 @@ If your changes contain dependency changes, you should perform manual testing in
 
 ## Packaging
 MK Bot can be packaged for the following platform: `win32-x64`
-1. When `build` task is complete, press <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>B</kbd> again and select `package`.
+1. When [`build`](https://github.com/mgylabs/mulgyeol-mkbot/wiki/How-to-Contribute#build) task is complete, press <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>B</kbd> again and select `package`.
 2. Run `package\MKBotSetup.exe` to install MK Bot.
 
 ## Reference
