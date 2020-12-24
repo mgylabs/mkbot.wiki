@@ -80,14 +80,44 @@ cd mulgyeol-mkbot
 If your changes contain dependency changes, you should perform manual testing in packaged application as follows:
 
 1. Go into `vscode`, type <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>B</kbd> and select `Test in Packaged Application` to manually test `app.exe`.
-2. If there are errors caused by the dependency changes, you may need to add [hook files](https://github.com/mgylabs/mulgyeol-mkbot/tree/master/src/hooks). See, [Understanding PyInstaller Hooks](https://pyinstaller.readthedocs.io/en/stable/hooks.html) for details.
+2. If there are errors caused by the dependency changes, you may need to add [hook files](https://github.com/mgylabs/mulgyeol-mkbot/tree/master/src/hooks). See, [Add hook files](https://github.com/mgylabs/mulgyeol-mkbot/wiki/How-to-Contribute#add-hook-files) for more details.
 
 ![image](https://gitlab.com/mgylabs/mulgyeol-mkbot/-/wikis/uploads/bcf46ab466dee50d8827cc10d468aaa1/image.png)
+
+## Add hook files
+A hook file is a Python script, and can use all Python features. It can also import helper methods from `PyInstaller.utils.hooks` and useful variables from `PyInstaller.compat`.
+
+The name of a hook file is `hook-full.import.name.py`, where _full.import.name_ is the fully-qualified name of an imported script or module. You can browse through the existing hooks in the `hooks` folder of the PyInstaller distribution folder and see the names of the packages for which hooks have been written. For example `hook-PyQt5.QtCore.py` is a hook file telling about hidden imports needed by the module `PyQt5.QtCore`. When your script contains `import PyQt5.QtCore` (or `from PyQt5 import QtCore`), Analysis notes that `hook-PyQt5.QtCore.py` exists, and will call it.
+
+The hook files of the MK Bot project is located in [`src/hooks`](https://github.com/mgylabs/mulgyeol-mkbot/tree/master/src/hooks).
+
+See, [Understanding PyInstaller Hooks](https://pyinstaller.readthedocs.io/en/stable/hooks.html) for more details.
+
+### binaries
+```python
+from PyInstaller.utils.hooks import collect_dynamic_libs
+
+binaries = collect_dynamic_libs('module_name')
+```
+
+### datas
+```python
+from PyInstaller.utils.hooks import collect_data_files
+
+datas = collect_data_files('module_name')
+```
+
+### hiddenimports
+```
+hiddenimports = ['hidden_module_name']
+```
 
 ## Packaging
 MK Bot can be packaged for the following platform: `win32-x64`
 1. When [`build`](https://github.com/mgylabs/mulgyeol-mkbot/wiki/How-to-Contribute#build) task is complete, press <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>B</kbd> again and select `package`.
 2. Run `package\MKBotSetup.exe` to install MK Bot.
+
+> **Note:** If you install MK Bot manually, MK Bot will not auto-update when new builds are released so you will need to regularly build and install from source to receive all the latest fixes and improvements.
 
 ## Reference
 ### Discord
