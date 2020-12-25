@@ -13,7 +13,10 @@ You'll need the following tools:
 * msbuild, at least version 16.5
 * Visual Studio Code
 * [FFmpeg](https://github.com/adaptlearning/adapt_authoring/wiki/Installing-FFmpeg)
-> Note! You need to install FFmpeg to use TTS voices.
+> **Note!** You need to install `FFmpeg` to use TTS voices.
+* [Node.js](https://nodejs.org/en/)
+* [nodemon](https://www.npmjs.com/package/nodemon)
+> **Note!** `Node.js` and `nodemon` are optionals but recommended for debugging. See, [Debugging](#using-nodemon) for more details.
 
 ## Build and Run
 If you want to understand how MK Bot works or want to debug an issue, you'll want to get the source, build it, and run the tool locally.
@@ -47,8 +50,8 @@ cd mulgyeol-mkbot
 ```
 ![docs/preview.png](https://github.com/mgylabs/mulgyeol-mkbot/blob/master/docs/preview.png)
 
-### Debugging
-#### Using VS Code
+## Debugging
+### Prerequisites
 1. Enter the following commands in terminal.
 ```
 .\scripts\venv.bat
@@ -60,8 +63,7 @@ cd mulgyeol-mkbot
 ```json
 {
   "discordToken": "Your Bot TOKEN",
-  "kakaoToken": "Your KakaoTalk REST API Token",
-  "__DEBUG_MODE__": true
+  "kakaoToken": "Your KakaoTalk REST API Token"
 }
 ```
 
@@ -73,16 +75,26 @@ cd mulgyeol-mkbot
   "trustedUsers": ["trusted_username#0000"]
 }
 ```
-3. Open the vscode repository folder.
-4. Choose the `Python: app.py` launch configuration from the launch dropdown in the Debug viewlet and press <kbd>F5</kbd>.
+
+### Using VS Code Debugger
+1. Open the vscode repository folder.
+2. Choose the `Python: app.py` launch configuration from the launch dropdown in the Debug viewlet and press <kbd>F5</kbd>.
+
+### Using nodemon
+* nodemon is a tool that helps develop by automatically restarting MK Bot when file changes in the directory are detected.
+
+1. Open the vscode repository folder.
+2. Press <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>B</kbd> and select `nodemon`.
+
+> **Note!** To use `nodemon`, you must first install `node.js` and `nodemon`. See, [Prerequisites](#Prerequisites) for more details.
 
 ### Testing in Packaged Application
 If your changes contain dependency changes, you should perform manual testing in packaged application as follows:
 
 1. Go into `vscode`, type <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>B</kbd> and select `Test in Packaged Application` to manually test `app.exe`.
-2. If there are errors caused by the dependency changes, you may need to add [hook files](https://github.com/mgylabs/mulgyeol-mkbot/tree/master/src/hooks). See, [Add hook files](https://github.com/mgylabs/mulgyeol-mkbot/wiki/How-to-Contribute#add-hook-files) for more details.
+2. If there are errors caused by the dependency changes, you may need to add [hook files](https://github.com/mgylabs/mulgyeol-mkbot/tree/master/src/hooks). See, [Add hook files](add-hook-files) for more details.
 
-![image](https://gitlab.com/mgylabs/mulgyeol-mkbot/-/wikis/uploads/bcf46ab466dee50d8827cc10d468aaa1/image.png)
+![image](https://camo.githubusercontent.com/cd5b3ccf471799324ad9ac1154899de8308d3e1144eddba3e8a902eb47e47cf1/68747470733a2f2f6769746c61622e636f6d2f6d67796c6162732f6d756c6779656f6c2d6d6b626f742f2d2f77696b69732f75706c6f6164732f62636634366162343636646565353064383832376363313064343638616161312f696d6167652e706e67)
 
 ## Add hook files
 A hook file is a Python script, and can use all Python features. It can also import helper methods from `PyInstaller.utils.hooks` and useful variables from `PyInstaller.compat`.
