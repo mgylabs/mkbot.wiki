@@ -92,7 +92,7 @@ cd mulgyeol-mkbot
 If your changes contain dependency changes, you should perform manual testing in packaged application as follows:
 
 1. Go into `vscode`, type <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>B</kbd> and select `Test in Packaged Application` to manually test `app.exe`.
-2. If there are errors caused by the dependency changes, you may need to add [hook files](https://github.com/mgylabs/mulgyeol-mkbot/tree/master/src/hooks). See, [Add hook files](add-hook-files) for more details.
+2. If there are errors caused by the dependency changes, you may need to add [hook files](https://github.com/mgylabs/mulgyeol-mkbot/tree/master/src/hooks). See, [Add hook files](#add-hook-files) for more details.
 
 ![image](https://camo.githubusercontent.com/cd5b3ccf471799324ad9ac1154899de8308d3e1144eddba3e8a902eb47e47cf1/68747470733a2f2f6769746c61622e636f6d2f6d67796c6162732f6d756c6779656f6c2d6d6b626f742f2d2f77696b69732f75706c6f6164732f62636634366162343636646565353064383832376363313064343638616161312f696d6167652e706e67)
 
