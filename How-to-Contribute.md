@@ -81,7 +81,7 @@ cd mulgyeol-mkbot
 2. Choose the `Python: app.py` launch configuration from the launch dropdown in the Debug viewlet and press <kbd>F5</kbd>.
 
 ### Using nodemon
-* nodemon is a tool that helps develop by automatically restarting MK Bot when file changes in the directory are detected.
+* nodemon is a tool that helps develop by automatically restarting MK Bot when file changes in the `src/bot` directory are detected.
 
 1. Open the vscode repository folder.
 2. Press <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>B</kbd> and select `nodemon`.
@@ -91,7 +91,7 @@ cd mulgyeol-mkbot
 ### Testing in Packaged Application
 If your changes contain dependency changes, you should perform manual testing in packaged application as follows:
 
-1. Go into `vscode`, type <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>B</kbd> and select `Test in Packaged Application` to manually test `app.exe`.
+1. Go into `vscode`, press <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>B</kbd> and select `Test in Packaged Application` to manually test `app.exe`.
 2. If there are errors caused by the dependency changes, you may need to add [hook files](https://github.com/mgylabs/mulgyeol-mkbot/tree/master/src/hooks). See, [Add hook files](#add-hook-files) for more details.
 
 ![image](https://camo.githubusercontent.com/cd5b3ccf471799324ad9ac1154899de8308d3e1144eddba3e8a902eb47e47cf1/68747470733a2f2f6769746c61622e636f6d2f6d67796c6162732f6d756c6779656f6c2d6d6b626f742f2d2f77696b69732f75706c6f6164732f62636634366162343636646565353064383832376363313064343638616161312f696d6167652e706e67)
@@ -126,7 +126,7 @@ hiddenimports = ['hidden_module_name']
 
 ## Packaging
 MK Bot can be packaged for the following platform: `win32-x64`
-1. When [`build`](https://github.com/mgylabs/mulgyeol-mkbot/wiki/How-to-Contribute#build) task is complete, press <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>B</kbd> again and select `package`.
+1. When [`build`](https://github.com/mgylabs/mulgyeol-mkbot/wiki/How-to-Contribute#build) task is complete, press <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>B</kbd> and select `package`.
 2. Run `package\MKBotSetup.exe` to install MK Bot.
 
 > **Note:** If you install MK Bot manually, MK Bot will not auto-update when new builds are released so you will need to regularly build and install from source to receive all the latest fixes and improvements.
