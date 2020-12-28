@@ -85,6 +85,7 @@ cd mulgyeol-mkbot
 
 1. Open the vscode repository folder.
 2. Press <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>B</kbd> and select `nodemon`.
+3. To use with VS Code Debugger, choose the `Python: nodemon` launch configuration from the launch dropdown in the Debug viewlet and press <kbd>F5</kbd>. (Optional)
 
 > **Note!** To use `nodemon`, you must first install `node.js` and `nodemon`. See, [Prerequisites](#Prerequisites) for more details.
 
