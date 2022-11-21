@@ -8,8 +8,8 @@
 ```json
 {
   "discordToken": "Your Discord Bot Token",
-  "discordAppID": "Your Discord Application ID",
-  "discordAppCmdGuilds": ["123456789123456789"],
+  "discordAppID": 1234567890,  //Your Discord App ID
+  "discordAppCmdGuilds": [123456789123456789],
   ...
 }
 ```
