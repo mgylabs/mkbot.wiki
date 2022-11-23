@@ -5,7 +5,7 @@
 ![image](https://user-images.githubusercontent.com/58393346/202989949-03aee057-c6a2-4ea3-82c5-3ce3f73796e8.png)
 
 2. Add `discordAppID`, `discordAppCmdGuilds` to your config file.
-```json
+```jsonc
 {
   "discordToken": "Your Discord Bot Token",
   "discordAppID": 1234567890,  //Your Discord App ID
