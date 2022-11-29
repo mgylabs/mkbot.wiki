@@ -8,7 +8,7 @@ In order to download necessary tools, clone the repository, and install dependen
 
 You'll need the following tools:
 * [Git](https://git-scm.com/)
-* Python, at least version 3.8
+* Python, at least version 3.10
 * NSIS, at least version 3.06
 * msbuild, at least version 16.5
 * Visual Studio Code
