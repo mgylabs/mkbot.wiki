@@ -138,6 +138,7 @@ MK Bot can be packaged for the following platform: `win32-x64`
 *  [Discord Bot Examples](https://github.com/Rapptz/discord.py/tree/main/examples)
 *  [discordpy Docs](https://discordpy.readthedocs.io/en/latest/index.html)
 *  [discordapp.com](https://discordapp.com/developers/applications)
+*  [discord.py 2.0+ slash command info and examples](https://gist.github.com/AbstractUmbra/a9c188797ae194e592efe05fa129c57f)
 ### Kakao
 * [KakaoTalk API Docs](https://developers.kakao.com/docs/latest/ko/voice/rest-api)
 ### Python
