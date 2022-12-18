@@ -1,4 +1,4 @@
-# FAQ
+# Frequently Asked Questions (FAQ)
 ## Activate Slash Commands
 1. Add the bot to your guild by selecting the following scopes and permissions:
 
