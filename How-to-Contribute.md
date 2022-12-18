@@ -25,21 +25,21 @@ If you want to understand how MK Bot works or want to debug an issue, you'll wan
 First, fork the MK Bot repository so that you can make a pull request. Then, clone your fork locally:
 
 ```
-git clone https://github.com/<<<your-github-account>>>/mulgyeol-mkbot.git
+git clone https://github.com/<<<your-github-account>>>/mkbot.git
 ```
 Occasionally you will want to merge changes in the upstream repository (the official code repo) with your fork.
 
 ```
-cd mulgyeol-mkbot
+cd mkbot
 git checkout main
-git pull https://github.com/mgylabs/mulgyeol-mkbot.git main
+git pull https://github.com/mgylabs/mkbot.git main
 ```
 Manage any merge conflicts, commit them, and then push them to your fork.
 
 ### Build
 1. Enter the following a command in terminal.
 ```
-cd mulgyeol-mkbot
+cd mkbot
 .\scripts\venv.bat
 ```
 2. Go into `vscode`, press <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>B</kbd> and select `build` to start the build task.
@@ -48,7 +48,7 @@ cd mulgyeol-mkbot
 ```
 .\scripts\mkbot.bat
 ```
-![docs/preview.png](https://github.com/mgylabs/mulgyeol-mkbot/blob/main/docs/preview.png)
+![preview](https://user-images.githubusercontent.com/58393346/107910752-58c8c280-6f9e-11eb-969f-0b3c96f45221.png)
 
 ## Debugging
 ### Prerequisites
@@ -60,16 +60,17 @@ cd mulgyeol-mkbot
 2. Edit `config.json`, `mgcert.json` at `src\data` directory.
 - config.json
 
-```json
+```jsonc
 {
   "discordToken": "Your Bot TOKEN",
+  "discordAppCmdGuilds": [123456789123456789],  //Your Discord Guild ID
   "kakaoToken": "Your KakaoTalk REST API Token"
 }
 ```
 
 - mgcert.json
 
-```json
+```jsonc
 {
   "adminUsers": ["admin_username#0000"],
   "trustedUsers": ["trusted_username#0000"]
@@ -78,7 +79,7 @@ cd mulgyeol-mkbot
 
 ### Using VS Code Debugger
 1. Open the vscode repository folder.
-2. Choose the `Python: app.py` launch configuration from the launch dropdown in the Debug viewlet and press <kbd>F5</kbd>.
+2. Choose the `Python: Discord Host` launch configuration from the launch dropdown in the Debug viewlet and press <kbd>F5</kbd>.
 
 ### Using nodemon
 * nodemon is a tool that helps develop by automatically restarting MK Bot when file changes in the `src/bot` directory are detected.
