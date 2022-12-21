@@ -53,11 +53,11 @@ Now that the new content is marked for translation, run this command to update t
 ```shell
 .\scripts\gettext.bat
 ```
-This command updates the locales/mkbot.pot file with the newly externalized strings and removes any unused strings. Once the changes are on the default branch, [Crowdin](https://crowdin.com/project/mkbot) picks them up and presents them for translation.
+This command updates the `locales/mkbot.pot` file with the newly externalized strings and removes any unused strings. Once the changes are on the default branch, [Crowdin](https://crowdin.com/project/mkbot) picks them up and presents them for translation.
 
-You don’t need to check in any changes to the locales/[language]/mkbot.po files. They are updated automatically when translations from Crowdin are merged.
+You don’t need to check in any changes to the `locales/[language]/mkbot.po` files. They are updated automatically when translations from Crowdin are merged.
 
-If there are merge conflicts in the mkbot.pot file, you can delete the file and regenerate it using the same command.
+If there are merge conflicts in the `mkbot.pot` file, you can delete the file and regenerate it using the same command.
 
 Also, After pulling the latest changes from main branch, if you want to apply the translation changes when debugging, run below command.
 ```shell
