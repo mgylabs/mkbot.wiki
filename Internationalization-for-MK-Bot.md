@@ -28,14 +28,27 @@ hello = _("Hello World!")
 
 Be careful when translating strings at the class static variable or module level because **these are only evaluated once at class or module load time.** For example:
 ```python
+from mgylabs.i18n import _
+
 class Clock(commands.Cog):
-    clock_group = app_commands.Group(name=_("clock"), description=_("Shows live world time"))
+    clock_group = app_commands.Group(name=_("clock"), description=_("Shows live world clock"))
     clock_updater_running = False
 
     def __init__(self, bot):
         self.bot: commands.Bot = bot
 ```
-This is translated when the class loads and results in the content always being in the default locale. 
+
+This is translated when the class loads and results in the content always being in the default locale. In this case, you can use lazy translation. Consider this instead:
+```python
+from mgylabs.i18n import L_
+
+class Clock(commands.Cog):
+    clock_group = app_commands.Group(name=L_("clock"), description=L_("Shows live world clock"))
+    clock_updater_running = False
+
+    def __init__(self, bot):
+        self.bot: commands.Bot = bot
+```
 
 # Working with special content
 ## String Interpolation
@@ -49,7 +62,7 @@ _("Hello {name}").format(name="Mike")
 ```
 
 # Updating the PO files with the new content
-Now that the new content is marked for translation, run this command to update the locales/mkbot.pot files:
+Now that the new content is marked for translation, run this command to update the `locales/mkbot.pot` files:
 ```shell
 .\scripts\gettext.bat
 ```
