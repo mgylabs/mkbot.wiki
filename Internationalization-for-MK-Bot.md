@@ -31,7 +31,7 @@ Be careful when translating strings at the class static variable or module level
 from mgylabs.i18n import _
 
 class Clock(commands.Cog):
-    clock_group = app_commands.Group(name=_("clock"), description=_("Shows live world clock"))
+    clock_group = app_commands.Group(name="clock", description=_("Shows live world clock"))
     clock_updater_running = False
 
     def __init__(self, bot):
