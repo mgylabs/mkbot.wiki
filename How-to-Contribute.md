@@ -13,10 +13,12 @@ You'll need the following tools:
 * msbuild, at least version 16.5
 * Visual Studio Code
 * [FFmpeg](https://github.com/adaptlearning/adapt_authoring/wiki/Installing-FFmpeg)
-> **Note!** You need to install `FFmpeg` to use TTS voices.
+> **Note**  
+> You need to install `FFmpeg` to use TTS voices.
 * [Node.js](https://nodejs.org/en/)
 * [nodemon](https://www.npmjs.com/package/nodemon)
-> **Note!** `Node.js` and `nodemon` are optionals but recommended for debugging. See, [Debugging](#using-nodemon) for more details.
+> **Note**  
+> `Node.js` and `nodemon` are optionals but recommended for debugging. See, [Debugging](#using-nodemon) for more details.
 
 ## Build and Run
 If you want to understand how MK Bot works or want to debug an issue, you'll want to get the source, build it, and run the tool locally.
@@ -27,7 +29,7 @@ First, fork the MK Bot repository so that you can make a pull request. Then, clo
 ```
 git clone https://github.com/<<<your-github-account>>>/mkbot.git
 ```
-Occasionally you will want to merge changes in the upstream repository (the official code repo) with your fork.
+Occasionally you will want to merge changes in the upstream repository (the official mkbot repo) with your fork.
 
 ```
 cd mkbot
@@ -88,17 +90,20 @@ cd mkbot
 2. Press <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>B</kbd> and select `nodemon`.
 3. To use with VS Code Debugger, choose the `Python: nodemon` launch configuration from the launch dropdown in the Debug viewlet and press <kbd>F5</kbd>. (Optional)
 
-> **Note!** To use `nodemon`, you must first install `node.js` and `nodemon`. See, [Prerequisites](#Prerequisites) for more details.
+> **Note**  
+> To use `nodemon`, you must first install `node.js` and `nodemon`. See, [Prerequisites](#Prerequisites) for more details.
+
+## Validate hook files
 
 ### Testing in Packaged Application
 If your changes contain dependency changes, you should perform manual testing in packaged application as follows:
 
-1. Go into `vscode`, press <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>B</kbd> and select `Test in Packaged Application` to manually test `app.exe`.
+1. Go into `vscode`, press <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>B</kbd> and select `Test in Packaged Application` to manually test packaged application.
 2. If there are errors caused by the dependency changes, you may need to add [hook files](https://github.com/mgylabs/mulgyeol-mkbot/tree/main/src/hooks). See, [Add hook files](#add-hook-files) for more details.
 
 ![image](https://user-images.githubusercontent.com/58393346/113543036-83d7a600-9620-11eb-8a0b-09832d2a6834.png)
 
-## Add hook files
+### Add hook files
 A hook file is a Python script, and can use all Python features. It can also import helper methods from `PyInstaller.utils.hooks` and useful variables from `PyInstaller.compat`.
 
 The name of a hook file is `hook-full.import.name.py`, where _full.import.name_ is the fully-qualified name of an imported script or module. You can browse through the existing hooks in the `hooks` folder of the PyInstaller distribution folder and see the names of the packages for which hooks have been written. For example `hook-PyQt5.QtCore.py` is a hook file telling about hidden imports needed by the module `PyQt5.QtCore`. When your script contains `import PyQt5.QtCore` (or `from PyQt5 import QtCore`), Analysis notes that `hook-PyQt5.QtCore.py` exists, and will call it.
@@ -129,9 +134,10 @@ hiddenimports = ['hidden_module_name']
 ## Packaging
 MK Bot can be packaged for the following platform: `win32-x64`
 1. When [`build`](https://github.com/mgylabs/mulgyeol-mkbot/wiki/How-to-Contribute#build) task is complete, press <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>B</kbd> and select `package`.
-2. Run `MKBotSetup.exe` to install MK Bot.
+2. Run `MKBotSetup-Pre.exe` to install MK Bot.
 
-> **Note:** If you install MK Bot manually, MK Bot will not auto-update when new builds are released so you will need to regularly build and install from source to receive all the latest fixes and improvements.
+> **Note**  
+> If you install MK Bot manually, MK Bot will not auto-update when new builds are released so you will need to regularly build and install from source to receive all the latest fixes and improvements.
 
 ## Reference
 ### MK Bot Wiki
