@@ -9,6 +9,7 @@ In order to download necessary tools, clone the repository, and install dependen
 You'll need the following tools:
 * [Git](https://git-scm.com/)
 * Python, at least version 3.10
+* [Poetry](https://python-poetry.org/docs/#installing-with-the-official-installer)
 * Inno Setup, at least version 6.2
 * msbuild, at least version 16.5
 * Visual Studio Code
@@ -42,7 +43,7 @@ Manage any merge conflicts, commit them, and then push them to your fork.
 1. Enter the following a command in terminal.
 ```
 cd mkbot
-.\scripts\venv.bat
+.\scripts\dep.bat
 ```
 2. Go into `vscode`, press <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>B</kbd> and select `build` to start the build task.
 
@@ -56,7 +57,7 @@ cd mkbot
 ### Prerequisites
 1. Enter the following commands in terminal.
 ```
-.\scripts\venv.bat
+.\scripts\dep.bat
 .\scripts\prepare.bat
 ```
 2. Edit `config.json`, `mgcert.json` at `src\data` directory.
@@ -65,7 +66,6 @@ cd mkbot
 ```jsonc
 {
   "discordToken": "Your Bot TOKEN",
-  "discordAppCmdGuilds": [123456789123456789],  //Your Discord Guild ID
   "kakaoToken": "Your KakaoTalk REST API Token"
 }
 ```
