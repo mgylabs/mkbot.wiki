@@ -93,6 +93,9 @@ cd mkbot
 > **Note**  
 > To use `nodemon`, you must first install `node.js` and `nodemon`. See, [Prerequisites](#Prerequisites) for more details.
 
+## Unit Testing
+Run the tests directly from a terminal by running `poetry run pytest` from the `mkbot` folder.
+
 ## Validate hook files
 
 ### Testing in Packaged Application
