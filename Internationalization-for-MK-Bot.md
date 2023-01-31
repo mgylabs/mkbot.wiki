@@ -43,7 +43,7 @@ This is translated when the class loads and results in the content always being 
 from mgylabs.i18n import L_
 
 class Clock(commands.Cog):
-    clock_group = app_commands.Group(name=L_("clock"), description=L_("Shows live world clock"))
+    clock_group = app_commands.Group(name="clock", description=L_("Shows live world clock"))
     clock_updater_running = False
 
     def __init__(self, bot):
