@@ -14,24 +14,24 @@ hello = "Hello World!"
 
 You can mark that content for translation with:
 ```python
-from mgylabs.i18n import _
+from mgylabs.i18n import __
 
 def hello():
-    return _("Hello World!")
+    return __("Hello World!")
 ```
 Or:
 ```python
-from mgylabs.i18n import _
+from mgylabs.i18n import __
 
-hello = _("Hello World!")
+hello = __("Hello World!")
 ```
 
 Be careful when translating strings at the class static variable or module level because **these are only evaluated once at class or module load time.** For example:
 ```python
-from mgylabs.i18n import _
+from mgylabs.i18n import __
 
 class Clock(commands.Cog):
-    clock_group = app_commands.Group(name="clock", description=_("Shows live world clock"))
+    clock_group = app_commands.Group(name="clock", description=__("Shows live world clock"))
     clock_updater_running = False
 
     def __init__(self, bot):
@@ -40,10 +40,10 @@ class Clock(commands.Cog):
 
 This is translated when the class loads and results in the content always being in the default locale. In this case, you can use lazy translation. Consider this instead:
 ```python
-from mgylabs.i18n import L_
+from mgylabs.i18n import _L
 
 class Clock(commands.Cog):
-    clock_group = app_commands.Group(name="clock", description=L_("Shows live world clock"))
+    clock_group = app_commands.Group(name="clock", description=_L("Shows live world clock"))
     clock_updater_running = False
 
     def __init__(self, bot):
@@ -54,11 +54,11 @@ class Clock(commands.Cog):
 ## String Interpolation
 * In Python:
 ```python
-_("Hello %s") % "Mike"
-_("Hello %(name)s") % {"name": "Mike"}
+__("Hello %s") % "Mike"
+__("Hello %(name)s") % {"name": "Mike"}
 
-_("Hello {0}").format("Mike")
-_("Hello {name}").format(name="Mike")
+__("Hello {0}").format("Mike")
+__("Hello {name}").format(name="Mike")
 ```
 
 # Updating the PO files with the new content
