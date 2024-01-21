@@ -9,7 +9,7 @@ In order to download necessary tools, clone the repository, and install dependen
 You'll need the following tools:
 * [Git](https://git-scm.com/)
 * Python, at least version 3.10
-* [Poetry](https://python-poetry.org/docs/#installing-with-the-official-installer)
+* [Poetry](https://python-poetry.org/docs/#installing-with-pipx)
 * Inno Setup, at least version 6.2
 * msbuild, at least version 16.5
 * Visual Studio Code
