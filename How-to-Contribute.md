@@ -10,16 +10,23 @@ You'll need the following tools:
 * [Git](https://git-scm.com/)
 * Python, at least version 3.10
 * [Poetry](https://python-poetry.org/docs/#installing-with-pipx)
-* Inno Setup, at least version 6.2
+
+> [!TIP]
+> It is recommended to install poetry as follows.
+> ```bash
+> python -m pip install --user pipx
+> python -m pipx ensurepath
+>
+> pipx install poetry
+>```
 * msbuild, at least version 16.5
-* Visual Studio Code
-* [FFmpeg](https://github.com/adaptlearning/adapt_authoring/wiki/Installing-FFmpeg)
-> **Note**  
+* Visual Studio Code (Optional)
+* [FFmpeg](https://github.com/adaptlearning/adapt_authoring/wiki/Installing-FFmpeg) (Optional)
+
+> [!Note]
 > You need to install `FFmpeg` to use TTS voices.
-* [Node.js](https://nodejs.org/en/)
-* [nodemon](https://www.npmjs.com/package/nodemon)
-> **Note**  
-> `Node.js` and `nodemon` are optionals but recommended for debugging. See, [Debugging](#using-nodemon) for more details.
+
+* Inno Setup, at least version 6.2 (Optional)
 
 ## Build and Run
 If you want to understand how MK Bot works or want to debug an issue, you'll want to get the source, build it, and run the tool locally.
@@ -66,7 +73,6 @@ cd mkbot
 ```jsonc
 {
   "discordToken": "Your Bot TOKEN",
-  "kakaoToken": "Your KakaoTalk REST API Token"
 }
 ```
 
