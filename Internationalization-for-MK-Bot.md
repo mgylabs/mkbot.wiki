@@ -63,8 +63,13 @@ __("Hello {name}").format(name="Mike")
 
 # Updating the PO files with the new content
 Now that the new content is marked for translation, run this command to update the `locales/mkbot.pot` files:
-```shell
+##### Windows
+```bash
 .\scripts\gettext.bat
+```
+##### Linux
+```bash
+./scripts/gettext.sh
 ```
 This command updates the `locales/mkbot.pot` file with the newly externalized strings and removes any unused strings. Once the changes are on the default branch, [Crowdin](https://crowdin.com/project/mkbot) picks them up and presents them for translation.
 
@@ -73,6 +78,11 @@ You don’t need to check in any changes to the `locales/[language]/mkbot.po` fi
 If there are merge conflicts in the `mkbot.pot` file, you can delete the file and regenerate it using the same command.
 
 Also, After pulling the latest changes from main branch, if you want to apply the translation changes when debugging, run below command.
-```shell
+##### Windows
+```bash
 .\scripts\gettext.bat compile
+```
+##### Linux
+```bash
+./scripts/gettext.sh compile
 ```
