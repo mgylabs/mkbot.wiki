@@ -12,7 +12,7 @@ You'll need the following tools:
 * [Poetry](https://python-poetry.org/docs/#installing-with-pipx)
 
 > [!TIP]
-> It is recommended to install poetry as follows.
+> It is recommended to install `poetry` as follows.
 > ```bash
 > python -m pip install --user pipx
 > python -m pipx ensurepath
