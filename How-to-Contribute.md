@@ -19,19 +19,17 @@ You'll need the following tools:
 >
 > pipx install poetry
 >```
+
 * msbuild, at least version 16.5
 * Visual Studio Code (Optional)
 * [FFmpeg](https://github.com/adaptlearning/adapt_authoring/wiki/Installing-FFmpeg) (Optional)
 
 > [!Note]
-> You need to install `FFmpeg` to use TTS voices.
+> You need to install `FFmpeg` to use voice.
 
 * Inno Setup, at least version 6.2 (Optional)
 
-## Build and Run
-If you want to understand how MK Bot works or want to debug an issue, you'll want to get the source, build it, and run the tool locally.
-
-### Getting the sources
+## Getting the sources
 First, fork the MK Bot repository so that you can make a pull request. Then, clone your fork locally:
 
 ```
@@ -46,26 +44,18 @@ git pull https://github.com/mgylabs/mkbot.git main
 ```
 Manage any merge conflicts, commit them, and then push them to your fork.
 
-### Build
-1. Enter the following a command in terminal.
-```
-cd mkbot
-.\scripts\dep.bat
-```
-2. Go into `vscode`, press <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>B</kbd> and select `build` to start the build task.
-
-### Run
-```
-.\scripts\mkbot.bat
-```
-![preview](https://user-images.githubusercontent.com/58393346/107910752-58c8c280-6f9e-11eb-969f-0b3c96f45221.png)
-
-## Debugging
+## Build and Run
 ### Prerequisites
 1. Enter the following commands in terminal.
+##### Windows
 ```
 .\scripts\dep.bat
 .\scripts\prepare.bat
+```
+##### Linux
+```
+./scripts/dep.sh
+./scripts/prepare.sh
 ```
 2. Edit `config.json`, `mgcert.json` at `src\data` directory.
 - config.json
@@ -85,19 +75,52 @@ cd mkbot
 }
 ```
 
+
+### Discord Host
+Enter the following a command in a terminal:
+```bash
+poetry run python mkbot.py
+```
+
+### Console + Discord Host
+
+> [!IMPORTANT]  
+> Console + Discord Host builds are only supported on `win32-x64`.
+
+#### Build
+1. Enter the following commands in terminal.
+##### Windows
+```
+cd mkbot
+.\scripts\dep.bat
+```
+2. Go into `vscode`, press <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>B</kbd> and select `build` to start the build task.
+
+#### Run
+##### Windows
+```
+.\scripts\mkbot.bat
+```
+![preview](https://user-images.githubusercontent.com/58393346/107910752-58c8c280-6f9e-11eb-969f-0b3c96f45221.png)
+
+## Debugging
+
 ### Using VS Code Debugger
 1. Open the vscode repository folder.
-2. Choose the `Python: Discord Host` launch configuration from the launch dropdown in the Debug viewlet and press <kbd>F5</kbd>.
+2. Choose the `Python: mkbot.py` launch configuration from the launch dropdown in the Debug viewlet and press <kbd>F5</kbd>.
+3. Enter the following command in a terminal:
+```bash
+poetry run python mkbot.py --debug
+```
 
-### Using nodemon
-* nodemon is a tool that helps develop by automatically restarting MK Bot when file changes in the `src/bot` directory are detected.
+> [!NOTE]
+> Run `discord_host` with the above command, and when the python files in the `src` folder are changed, the `discord_host` is automatically restarted.
 
-1. Open the vscode repository folder.
-2. Press <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>B</kbd> and select `nodemon`.
-3. To use with VS Code Debugger, choose the `Python: nodemon` launch configuration from the launch dropdown in the Debug viewlet and press <kbd>F5</kbd>. (Optional)
-
-> **Note**  
-> To use `nodemon`, you must first install `node.js` and `nodemon`. See, [Prerequisites](#Prerequisites) for more details.
+> [!TIP]
+> To use `discord_host` that automatically reloads changes to Python files _**without using a debugger**_, enter the following command in the terminal:
+> ```bash
+> poetry run python mkbot.py
+>```
 
 ## Unit Testing
 Run the tests directly from a terminal by running `poetry run pytest` from the `mkbot` folder.
@@ -145,7 +168,7 @@ MK Bot can be packaged for the following platform: `win32-x64`
 1. When [`build`](https://github.com/mgylabs/mulgyeol-mkbot/wiki/How-to-Contribute#build) task is complete, press <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>B</kbd> and select `package`.
 2. Run `MKBotSetup-Pre.exe` to install MK Bot.
 
-> **Note**  
+> [!Note]
 > If you install MK Bot manually, MK Bot will not auto-update when new builds are released so you will need to regularly build and install from source to receive all the latest fixes and improvements.
 
 ## Reference
