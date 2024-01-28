@@ -20,7 +20,7 @@ You'll need the following tools:
 > pipx install poetry
 >```
 
-* msbuild, at least version 16.5
+* msbuild, at least version 16.5 (Optional)
 * Visual Studio Code (Optional)
 * [FFmpeg](https://github.com/adaptlearning/adapt_authoring/wiki/Installing-FFmpeg) (Optional)
 
