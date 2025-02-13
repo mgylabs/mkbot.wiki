@@ -1,1 +1,1 @@
-© 2024 Mulgyeol Labs
+© 2025 Mulgyeol Labs
