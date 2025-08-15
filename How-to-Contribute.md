@@ -106,8 +106,11 @@ cd mkbot
 ## Debugging
 
 ### Using VS Code Debugger
+
 1. Open the vscode repository folder.
 2. Choose the `Python: mkbot.py` launch configuration from the launch dropdown in the Debug viewlet and press <kbd>F5</kbd>.
+
+<img width="40%" alt="image" src="https://github.com/user-attachments/assets/9e1bf0c7-a0c3-4f46-b9da-d66649a1d58f" />
 
 > [!NOTE]
 > Run `discord_host` with the above command, and when the python files in the `src` folder are changed, the `discord_host` is automatically restarted.
