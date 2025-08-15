@@ -82,6 +82,9 @@ Enter the following a command in a terminal:
 poetry run python mkbot.py
 ```
 
+> [!TIP]
+> To use `discord_host` that automatically reloads changes to Python files _**with using a debugger**_, see the [Debugging](How-to-Contribute#debugging) topic.
+
 ### Console + Discord Host
 
 > [!IMPORTANT]  
